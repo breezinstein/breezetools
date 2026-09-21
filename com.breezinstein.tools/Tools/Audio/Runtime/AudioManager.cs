@@ -264,6 +264,7 @@ namespace Breezinstein.Tools.Audio
         /// </summary>
         public static void PlayMusic(string clipName, bool restart = true)
         {
+            if (Instance == null) return;
             Instance.UpdateVolumes();
             AudioItem item = GetAudioClip(clipName);
             if(Instance.m_MusicSource.clip == item.clip && !restart) return;

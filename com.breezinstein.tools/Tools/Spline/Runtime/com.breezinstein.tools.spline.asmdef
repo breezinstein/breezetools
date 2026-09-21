@@ -1,7 +1,10 @@
 {
     "name": "com.breezinstein.tools.spline",
     "rootNamespace": "",
-    "references": [],
+    "references": [
+        "Unity.Mathematics",
+        "Unity.Splines"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

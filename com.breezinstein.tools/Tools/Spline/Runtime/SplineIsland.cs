@@ -97,7 +97,7 @@ namespace Breezinstein.Tools.Spline
             // Reuse existing mesh to avoid leaking instances on every regenerate.
             // Per-instance name so multiple SplineIslands in the same scene
             // never share or overwrite each other's mesh.
-            string meshName = $"SplineIsland_Mesh_{GetInstanceID()}";
+            string meshName = $"SplineIsland_Mesh_{GetEntityId()}";
             Mesh mesh = mf.sharedMesh;
             if (mesh == null || mesh.name != meshName)
             {

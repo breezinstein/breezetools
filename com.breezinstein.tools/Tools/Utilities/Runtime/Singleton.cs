@@ -40,8 +40,8 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
         }
         else
         {
-            int instanceID = GetInstanceID();
-            if (_instance.GetInstanceID() != instanceID)
+            EntityId instanceID = GetEntityId();
+            if (_instance.GetEntityId() != instanceID)
             {
                 Destroy(gameObject);
                 throw new System.Exception($"Instance of {GetType().FullName} already exists, removing {ToString()}");

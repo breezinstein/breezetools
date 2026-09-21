@@ -5,7 +5,7 @@ using UnityEditor;
 namespace Breezinstein.Tools.UI
 {
     [CustomEditor(typeof(RadialLayoutGroup), true)]
-    public class RadialLayoutGroupInspector : Editor
+    public class RadialLayoutGroupInspector : UnityEditor.Editor
     {
 
         public override void OnInspectorGUI()

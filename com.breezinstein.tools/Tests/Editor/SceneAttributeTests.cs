@@ -28,7 +28,7 @@ namespace Breezinstein.Tools.Tests
         [Test]
         public void Attribute_IsAPropertyAttribute()
         {
-            Assert.IsTrue(typeof(PropertyAttribute).IsAssignableFrom(typeof(SceneAttribute)));
+            Assert.IsTrue(typeof(UnityEngine.PropertyAttribute).IsAssignableFrom(typeof(SceneAttribute)));
         }
 
         [Test]

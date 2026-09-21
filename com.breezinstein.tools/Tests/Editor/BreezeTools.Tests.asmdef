@@ -5,6 +5,9 @@
         "GUID:ccb8d19ab8918204f861cd99772f7b99",
         "GUID:f6e14e7f41352ce458310dc3c74dd351",
         "GUID:769f6ce72eca4706b797a213304be1f1",
+        "GUID:4d0fe4dd629efa0499fb76e0b0b4b9a6",
+        "Unity.Mathematics",
+        "Unity.Splines",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
@@ -28,6 +31,5 @@
             "define": "BREEZINSTEIN_HAS_SPLINES"
         }
     ],
-    "versionDefines": [],
     "noEngineReferences": false
 }
