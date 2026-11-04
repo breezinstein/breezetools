@@ -7,6 +7,7 @@ using DeviceScreen = UnityEngine.Device.Screen;
 #else
 using DeviceScreen = UnityEngine.Screen;
 #endif
+using SafeArea = Breezinstein.Tools.SafeArea;
 
 namespace Breezinstein.Tools.Tests.PlayMode
 {
