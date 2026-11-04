@@ -1,0 +1,16 @@
+﻿<Solution>
+  <Project Path="Unity.Mobile.AndroidLogcat.Editor.csproj" />
+  <Project Path="BreezeTools.Tests.csproj" />
+  <Project Path="Unity.AI.Navigation.Editor.csproj" />
+  <Project Path="com.breezinstein.tools.csproj" />
+  <Project Path="com.breezinstein.tools.editor.csproj" />
+  <Project Path="BreezeTools.PlayTests.csproj" />
+  <Project Path="Unity.VisualStudio.Editor.csproj" />
+  <Project Path="com.breezinstein.tools.experimental.csproj" />
+  <Project Path="Unity.AI.Navigation.csproj" />
+  <Project Path="com.breezinstein.tools.spline.csproj" />
+  <Project Path="Unity.AI.Navigation.Editor.ConversionSystem.csproj" />
+  <Project Path="Unity.AI.Navigation.Updater.csproj" />
+  <Project Path="com.breezinstein.tools.experimental.editor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+</Solution>

@@ -1,56 +1,13 @@
 {
     "m_SelectedDeviceId": "97d15d8d",
-    "m_SelectedPackage": {
-        "deviceId": "97d15d8d",
-        "name": "com.TwinCrownStudios.BreezeToolsDemo",
-        "processId": 22699,
+    "m_SelectedProcess": {
+        "deviceId": "",
+        "name": "",
+        "processId": 0,
         "exited": false
     },
     "m_SelectedPriority": 0,
-    "m_KnownPackagesForSerialization": [
-        {
-            "deviceId": "97d15d8d",
-            "name": "com.TwinCrownStudios.BreezeToolsDemo",
-            "processId": 30176,
-            "exited": false
-        },
-        {
-            "deviceId": "97d15d8d",
-            "name": "com.TwinCrownStudios.BreezeToolsDemo",
-            "processId": 31839,
-            "exited": false
-        },
-        {
-            "deviceId": "97d15d8d",
-            "name": "com.TwinCrownStudios.BreezeToolsDemo",
-            "processId": 2909,
-            "exited": false
-        },
-        {
-            "deviceId": "97d15d8d",
-            "name": "com.TwinCrownStudios.BreezeToolsDemo",
-            "processId": 3772,
-            "exited": false
-        },
-        {
-            "deviceId": "97d15d8d",
-            "name": "com.TwinCrownStudios.BreezeToolsDemo",
-            "processId": 4958,
-            "exited": false
-        },
-        {
-            "deviceId": "97d15d8d",
-            "name": "com.TwinCrownStudios.BreezeToolsDemo",
-            "processId": 21845,
-            "exited": false
-        },
-        {
-            "deviceId": "97d15d8d",
-            "name": "com.TwinCrownStudios.BreezeToolsDemo",
-            "processId": 22699,
-            "exited": false
-        }
-    ],
+    "m_KnownProcessesForSerialization": [],
     "m_Tags": {
         "m_Entries": [
             {
@@ -83,8 +40,11 @@
             }
         ]
     },
+    "m_ExtraWindowState": {
+        "Type": 0,
+        "Height": 0.0
+    },
     "m_MemoryViewerState": {
-        "MemoryWindowHeight": 300.0,
         "MemoryWindowWidth": 170.0,
         "MemoryTypeEnabled": [
             true,
@@ -99,7 +59,7 @@
             true
         ],
         "MemoryGroup": 2,
-        "Behavior": 0
+        "AutoCapture": true
     },
     "m_FilterOptions": {
         "m_Filter": "",
@@ -117,5 +77,28 @@
         "BitRateK": 20000,
         "DisplayIdEnabled": false,
         "DisplayId": ""
-    }
+    },
+    "m_ScreenCaptureSettings": {
+        "Mode": 0,
+        "m_LastSaveLocation": [
+            "L:\\Unity Projects\\Mine\\breezetools\\Breeze Tools",
+            "L:\\Unity Projects\\Mine\\breezetools\\Breeze Tools"
+        ]
+    },
+    "m_QueryLayoutSettings": {
+        "LastLayoutSaveLocation": "",
+        "LastScreenshotSaveLocation": ""
+    },
+    "m_InputSettings": {
+        "ShiftModifier": false,
+        "SendText": "",
+        "PosixKillSignal": 0,
+        "TargetProcess": {
+            "deviceId": "",
+            "name": "",
+            "processId": 0,
+            "exited": false
+        }
+    },
+    "m_AutoScroll": 0
 }
