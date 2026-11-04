@@ -35,7 +35,7 @@ namespace Breezinstein.Tools
         /// notched device. The delegate is evaluated on every refresh, so a provider that reads changing screen
         /// metrics is picked up automatically.
         /// </summary>
-        internal static Func<Rect> SafeAreaProvider;
+        public static Func<Rect> SafeAreaProvider;
 
         #endregion
 
