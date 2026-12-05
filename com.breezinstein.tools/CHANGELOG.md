@@ -61,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   EditMode.
 
 ### Fixed
+- `WindowManager` and `Window` read the Escape/back key through the Input System (Keyboard.current.escapeKey.wasReleasedThisFrame) instead of the legacy UnityEngine.Input API, so the UI works when Active Input Handling is set to Input System only. The package now depends on com.unity.inputsystem (2022.3-compatible 1.19.0).
 - `SerializableDictionary` indexer setter silently dropped updates to existing keys
   because `SerializableKeyValuePair` is a struct, so `list[index].SetValue(value)`
   mutated a copy. The setter now replaces the entry in place.

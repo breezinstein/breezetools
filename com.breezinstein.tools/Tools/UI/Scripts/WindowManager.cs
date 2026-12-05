@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+using UnityEngine;
+using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
 namespace Breezinstein.Tools.UI
@@ -44,7 +45,7 @@ namespace Breezinstein.Tools.UI
 
         void Update()
         {
-            if (Input.GetKeyUp(KeyCode.Escape))
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasReleasedThisFrame)
             {
                 if (messageBoxOpen)
                 {

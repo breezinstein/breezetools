@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using System.Collections;
 
@@ -47,7 +48,7 @@ namespace Breezinstein.Tools.UI
 
         void Update()
         {
-            if (Input.GetKeyUp(KeyCode.Escape))
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasReleasedThisFrame)
             {
                 HandleBackButton();
             }
