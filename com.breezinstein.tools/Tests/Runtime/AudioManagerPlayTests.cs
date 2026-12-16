@@ -11,13 +11,14 @@ namespace Breezinstein.Tools.Tests.PlayMode
     public class AudioManagerPlayTests
     {
         private GameObject managerGo;
-        private PersistentFileScope settingsScope;
+        private BreezeHelper.IFileStore previousStore;
         private AudioClip silentClip;
 
         [SetUp]
         public void SetUp()
         {
-            settingsScope = new PersistentFileScope("AudioSettings");
+            previousStore = BreezeHelper.FileStore;
+            BreezeHelper.FileStore = new BreezeHelper.MemoryFileStore();
             // Forget cached settings + Instance between tests so each one fully re-Awakes.
             TestReflection.SetStaticField(typeof(AudioManager), "m_Settings", null);
             AudioManager.Instance = null;
@@ -30,8 +31,14 @@ namespace Breezinstein.Tools.Tests.PlayMode
             if (silentClip != null) Object.Destroy(silentClip);
             AudioManager.Instance = null;
             TestReflection.SetStaticField(typeof(AudioManager), "m_Settings", null);
-            settingsScope?.Dispose();
-            settingsScope = null;
+            BreezeHelper.FileStore = previousStore;
+        }
+
+        [Test]
+        public void TestRun_UsesAProcessLocalFileStore()
+        {
+            Assert.IsInstanceOf<BreezeHelper.MemoryFileStore>(BreezeHelper.FileStore,
+                "PlayModeFileStoreIsolation must install a MemoryFileStore for the whole run");
         }
 
         private AudioManager BuildManager(AudioLibrary library)
@@ -169,3 +176,4 @@ namespace Breezinstein.Tools.Tests.PlayMode
         }
     }
 }
+

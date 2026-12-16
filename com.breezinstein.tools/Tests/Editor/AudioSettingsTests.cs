@@ -6,20 +6,22 @@ namespace Breezinstein.Tools.Tests
     [TestFixture]
     public class AudioSettingsTests
     {
-        // AudioSettings persists itself to "AudioSettings.json" via BreezeHelper, so back up
-        // any existing file for the duration of these tests.
-        private PersistentFileScope scope;
+        // AudioSettings persists itself to "AudioSettings.json" through BreezeHelper.FileStore.
+        // EditModeFileStoreIsolation installs an in-memory store for the run, and each test gets a
+        // fresh one so nothing reads or writes the shared file in Application.persistentDataPath.
+        private BreezeHelper.IFileStore previousStore;
 
         [SetUp]
         public void SetUp()
         {
-            scope = new PersistentFileScope("AudioSettings");
+            previousStore = BreezeHelper.FileStore;
+            BreezeHelper.FileStore = new BreezeHelper.MemoryFileStore();
         }
 
         [TearDown]
         public void TearDown()
         {
-            scope?.Dispose();
+            BreezeHelper.FileStore = previousStore;
         }
 
         [Test]
@@ -95,7 +97,7 @@ namespace Breezinstein.Tools.Tests
             var s = new AudioSettings();
             s.Reset();
             Assert.IsTrue(BreezeHelper.FileExists("AudioSettings"),
-                "Reset() should write the defaults to persistentDataPath.");
+                "Reset() should persist the defaults through BreezeHelper.FileStore.");
         }
 
         [Test]

@@ -1,42 +1,9 @@
 using System;
-using System.IO;
 using System.Reflection;
 using UnityEngine;
 
 namespace Breezinstein.Tools.Tests.PlayMode
 {
-    /// <summary>
-    /// Backs up <c>Application.persistentDataPath/&lt;saveKey&gt;.json</c> on construction
-    /// and restores it on Dispose so PlayMode tests don't mutate real save data.
-    /// </summary>
-    internal sealed class PersistentFileScope : IDisposable
-    {
-        private readonly string filePath;
-        private readonly string backupPath;
-        private readonly bool hadOriginal;
-
-        public PersistentFileScope(string saveKey)
-        {
-            filePath = Path.Combine(Application.persistentDataPath, $"{saveKey}.json");
-            backupPath = filePath + ".testbackup";
-            hadOriginal = File.Exists(filePath);
-            if (hadOriginal)
-            {
-                if (File.Exists(backupPath)) File.Delete(backupPath);
-                File.Move(filePath, backupPath);
-            }
-        }
-
-        public void Dispose()
-        {
-            if (File.Exists(filePath)) File.Delete(filePath);
-            if (hadOriginal && File.Exists(backupPath))
-            {
-                File.Move(backupPath, filePath);
-            }
-        }
-    }
-
     /// <summary>
     /// Reflection helpers used to poke private state on singletons between PlayMode tests
     /// (Unity does not domain-reload between individual tests within a single run).

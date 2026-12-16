@@ -61,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   EditMode.
 
 ### Fixed
+- `BreezeHelper` file saves (used by `AudioSettings` and `InventorySerializer`) now go through a swappable `BreezeHelper.FileStore` seam with a persistent and an in-memory store. Both test assemblies install an in-memory store for the whole run, so EditMode and PlayMode tests no longer read or write the shared `AudioSettings.json` under `Application.persistentDataPath`; guards fail if test code touches the real file or package code bypasses the seam.
 - `WindowManager` and `Window` read the Escape/back key through the Input System (Keyboard.current.escapeKey.wasReleasedThisFrame) instead of the legacy UnityEngine.Input API, so the UI works when Active Input Handling is set to Input System only. The package now depends on com.unity.inputsystem (2022.3-compatible 1.19.0).
 - `SerializableDictionary` indexer setter silently dropped updates to existing keys
   because `SerializableKeyValuePair` is a struct, so `list[index].SetValue(value)`

@@ -1,6 +1,5 @@
-using System.IO;
+using System;
 using NUnit.Framework;
-using UnityEngine;
 
 namespace Breezinstein.Tools.Tests
 {
@@ -12,6 +11,21 @@ namespace Breezinstein.Tools.Tests
             public string Name;
             public int Value;
             public Sample[] Children;
+        }
+
+        private BreezeHelper.IFileStore previousStore;
+
+        [SetUp]
+        public void SetUp()
+        {
+            previousStore = BreezeHelper.FileStore;
+            BreezeHelper.FileStore = new BreezeHelper.MemoryFileStore();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            BreezeHelper.FileStore = previousStore;
         }
 
         [Test]
@@ -53,37 +67,83 @@ namespace Breezinstein.Tools.Tests
         [Test]
         public void SaveFile_ThenLoadFile_RoundTripsContent()
         {
-            string key = "breeze_helper_test_" + System.Guid.NewGuid().ToString("N");
-            using (var scope = new PersistentFileScope(key))
-            {
-                const string payload = "{\"hello\":\"world\"}";
-                BreezeHelper.SaveFile(key, payload);
+            string key = "breeze_helper_test_" + Guid.NewGuid().ToString("N");
+            const string payload = "{\"hello\":\"world\"}";
+            BreezeHelper.SaveFile(key, payload);
 
-                Assert.IsTrue(scope.FileExists);
-                Assert.IsTrue(BreezeHelper.FileExists(key));
-                Assert.AreEqual(payload, BreezeHelper.LoadFile(key));
-            }
+            Assert.IsTrue(BreezeHelper.FileExists(key));
+            Assert.AreEqual(payload, BreezeHelper.LoadFile(key));
+        }
+
+        [Test]
+        public void DeleteFile_RemovesSavedFile_AndReturnsWhetherItExisted()
+        {
+            string key = "breeze_helper_delete_" + Guid.NewGuid().ToString("N");
+            BreezeHelper.SaveFile(key, "{}");
+
+            Assert.IsTrue(BreezeHelper.DeleteFile(key));
+            Assert.IsFalse(BreezeHelper.FileExists(key));
+            Assert.IsFalse(BreezeHelper.DeleteFile(key), "deleting a missing file returns false");
         }
 
         [Test]
         public void FileExists_ReturnsFalseForMissingFile()
         {
-            string key = "breeze_helper_missing_" + System.Guid.NewGuid().ToString("N");
-            using (new PersistentFileScope(key))
-            {
-                Assert.IsFalse(BreezeHelper.FileExists(key));
-            }
+            string key = "breeze_helper_missing_" + Guid.NewGuid().ToString("N");
+            Assert.IsFalse(BreezeHelper.FileExists(key));
         }
 
         [Test]
         public void LoadFile_MissingFile_ReturnsNull()
         {
-            string key = "breeze_helper_load_missing_" + System.Guid.NewGuid().ToString("N");
-            using (new PersistentFileScope(key))
+            string key = "breeze_helper_load_missing_" + Guid.NewGuid().ToString("N");
+            UnityEngine.TestTools.LogAssert.Expect(UnityEngine.LogType.Log, new System.Text.RegularExpressions.Regex(".*does not exist.*"));
+            string raw = BreezeHelper.LoadFile(key);
+            Assert.IsNull(raw);
+        }
+
+        [Test]
+        public void MemoryFileStore_BehavesLikeAPersistentFileStore()
+        {
+            var store = new BreezeHelper.MemoryFileStore();
+
+            Assert.IsFalse(store.Exists("k"));
+            Assert.IsNull(store.Load("k"));
+            Assert.IsFalse(store.Delete("k"));
+
+            store.Save("k", "value");
+            Assert.IsTrue(store.Exists("k"));
+            Assert.AreEqual("value", store.Load("k"));
+            Assert.IsTrue(store.Delete("k"));
+            Assert.IsFalse(store.Exists("k"));
+        }
+
+        [Test]
+        public void PersistentFileStore_ResolvesKeysUnderItsRoot()
+        {
+            string root = System.IO.Path.Combine("some", "root");
+            var store = new BreezeHelper.PersistentFileStore(root);
+
+            Assert.AreEqual(System.IO.Path.Combine(root, "example.json"), store.GetFilePath("example"));
+        }
+
+        [Test]
+        public void FileStoreSetter_NullRestoresPersistentStore()
+        {
+            BreezeHelper.IFileStore previous = BreezeHelper.FileStore;
+            try
             {
-                UnityEngine.TestTools.LogAssert.Expect(LogType.Log, new System.Text.RegularExpressions.Regex(".*does not exist.*"));
-                string raw = BreezeHelper.LoadFile(key);
-                Assert.IsNull(raw);
+                var replacement = new BreezeHelper.MemoryFileStore();
+                BreezeHelper.FileStore = replacement;
+                Assert.AreSame(replacement, BreezeHelper.FileStore);
+
+                BreezeHelper.FileStore = null;
+                Assert.AreSame(BreezeHelper.DefaultFileStore, BreezeHelper.FileStore);
+                Assert.IsInstanceOf<BreezeHelper.PersistentFileStore>(BreezeHelper.FileStore);
+            }
+            finally
+            {
+                BreezeHelper.FileStore = previous;
             }
         }
 

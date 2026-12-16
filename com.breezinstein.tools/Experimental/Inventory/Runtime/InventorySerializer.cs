@@ -70,10 +70,7 @@ namespace Breezinstein.Tools.Inventory
         public static bool DeleteSave(string saveKey)
         {
             if (string.IsNullOrEmpty(saveKey)) return false;
-            string path = System.IO.Path.Combine(Application.persistentDataPath, $"{saveKey}.json");
-            if (!System.IO.File.Exists(path)) return false;
-            System.IO.File.Delete(path);
-            return true;
+            return BreezeHelper.DeleteFile(saveKey);
         }
     }
 }
