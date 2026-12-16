@@ -11,10 +11,13 @@ namespace Breezinstein.Tools.Inventory.Tests
         private InventoryItemData scroll;
         private ItemDatabase database;
         private string saveKey;
+        private BreezeHelper.IFileStore previousStore;
 
         [SetUp]
         public void SetUp()
         {
+            previousStore = BreezeHelper.FileStore;
+            BreezeHelper.FileStore = new BreezeHelper.MemoryFileStore();
             potion = InventoryTestUtility.CreateItem("Potion", maxStack: 10, id: "potion-id");
             scroll = InventoryTestUtility.CreateItem("Scroll", maxStack: 5, id: "scroll-id");
             database = InventoryTestUtility.CreateDatabase(potion, scroll);
@@ -28,6 +31,7 @@ namespace Breezinstein.Tools.Inventory.Tests
             InventoryTestUtility.Destroy(potion);
             InventoryTestUtility.Destroy(scroll);
             InventoryTestUtility.Destroy(database);
+            BreezeHelper.FileStore = previousStore;
         }
 
         [Test]
@@ -98,3 +102,4 @@ namespace Breezinstein.Tools.Inventory.Tests
         }
     }
 }
+
